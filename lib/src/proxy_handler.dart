@@ -20,7 +20,7 @@ class ProxyHandler {
     final clientId = const Uuid().v4();
     _clients[clientId] = channel;
 
-    print('👤 Cliente conectado: $clientId');
+    print('🔌 Nova conexão WebSocket: $clientId');
 
     // Escutar mensagens do cliente
     channel.stream.listen(
@@ -29,7 +29,7 @@ class ProxyHandler {
       onDone: () => _handleClientDisconnection(clientId),
     );
 
-    // Escutar notificações do SideSwap
+    // Escutar notificações do SideSwap (broadcast para todos os clientes)
     sideswapClient.notifications.listen((notification) {
       _broadcastNotification(notification);
     });

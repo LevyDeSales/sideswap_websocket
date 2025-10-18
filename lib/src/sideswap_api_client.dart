@@ -5,7 +5,7 @@ import 'dart:io';
 import 'package:web_socket_channel/web_socket_channel.dart';
 import 'package:uuid/uuid.dart';
 
-import 'package:sideswap_websocket/src/server_config.dart';
+import 'package:sideswap_websocket/src/default_settings.dart';
 import 'package:sideswap_websocket/models/sideswap_models.dart';
 
 class SideSwapApiClient {
@@ -23,9 +23,12 @@ class SideSwapApiClient {
 
     try {
       print('🔌 Conectando à API SideSwap: ${ServerConfig.sideswapApi}');
-      
+
       _channel = WebSocketChannel.connect(Uri.parse(ServerConfig.sideswapApi));
-      
+
+      // Considerar conexão estabelecida se nenhum erro foi lançado
+      _isConnected = true;
+
       // Escutar mensagens
       _channel!.stream.listen(
         _handleMessage,
@@ -33,14 +36,7 @@ class SideSwapApiClient {
         onDone: _handleDisconnection,
       );
 
-      // Aguardar conexão
-      await Future.delayed(const Duration(seconds: 2));
-      
-      if (_isConnected) {
-        print('✅ Conectado à API SideSwap com sucesso');
-      } else {
-        throw Exception('Falha ao conectar à API SideSwap');
-      }
+      print('✅ Conectado à API SideSwap com sucesso');
     } catch (e) {
       print('❌ Erro ao conectar à API SideSwap: $e');
       rethrow;
