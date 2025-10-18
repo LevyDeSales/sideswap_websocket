@@ -1,0 +1,11 @@
+.git
+.dart_tool
+build
+example
+test
+*.md
+.DS_Store
+*.log
+.env
+.env.local
+.env.production

@@ -11,7 +11,14 @@ part 'endpoint_request.g.dart';
 enum EndpointRequestType {
   ping,
   newAddress,
-  createTransaction;
+  createTransaction,
+  // SideSwap API methods
+  listMarkets,
+  startQuotes,
+  getQuote,
+  takerSign,
+  subscribeMarket,
+  unsubscribeMarket,
 }
 
 class EndpointRequestConverter
@@ -90,6 +97,30 @@ class EndpointRequestData with _$EndpointRequestData {
     @JsonKey(name: "asset_id") String? assetId,
     @JsonKey(name: "amount") String? amount,
   }) = EndpointRequestDataCreateTransaction;
+  
+  // SideSwap API data types
+  const factory EndpointRequestData.listMarkets() = EndpointRequestDataListMarkets;
+  const factory EndpointRequestData.startQuotes({
+    required String base,
+    required String quote,
+    required String amount,
+    @JsonKey(name: "is_sell") bool? isSell,
+  }) = EndpointRequestDataStartQuotes;
+  const factory EndpointRequestData.getQuote({
+    required String quoteId,
+  }) = EndpointRequestDataGetQuote;
+  const factory EndpointRequestData.takerSign({
+    required String quoteId,
+    required String pset,
+  }) = EndpointRequestDataTakerSign;
+  const factory EndpointRequestData.subscribeMarket({
+    required String base,
+    required String quote,
+  }) = EndpointRequestDataSubscribeMarket;
+  const factory EndpointRequestData.unsubscribeMarket({
+    required String base,
+    required String quote,
+  }) = EndpointRequestDataUnsubscribeMarket;
 
   factory EndpointRequestData.fromJson(Map<String, dynamic> json) =>
       _$EndpointRequestDataFromJson(json);

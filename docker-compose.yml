@@ -1,0 +1,27 @@
+version: '3.8'
+
+services:
+  sideswap-proxy:
+    build: .
+    container_name: sideswap-proxy
+    ports:
+      - "34320:34320"
+    environment:
+      - HOST=0.0.0.0
+      - PORT=34320
+      - SIDESWAP_API=wss://api.sideswap.io/json-rpc-ws
+      - ENV=production
+      - LOG_LEVEL=info
+    restart: unless-stopped
+    networks:
+      - internal
+    healthcheck:
+      test: ["CMD", "wget", "--quiet", "--tries=1", "--spider", "http://localhost:34320/health", "||", "exit", "1"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 40s
+
+networks:
+  internal:
+    driver: bridge
